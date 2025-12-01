@@ -1,0 +1,50 @@
+/* music-widget.css */
+
+/* Reproductor de Playlist en esquina inferior derecha (widget volume + controls) */
+.music-widget {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 8px 10px;
+    z-index: 1200;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 240px;
+}
+
+.music-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.music-controls button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.music-controls #volumeLabel {
+    flex: 1;
+    margin-left: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.music-controls #volumeDisplay {
+    min-width: 40px;
+    text-align: right;
+}
+
+.music-track { color: #999; }
+
+@media (max-width: 600px) {
+    .music-widget { right: 12px; bottom: 12px; min-width: 200px; }
+}

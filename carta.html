@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor</title>
+    <link rel="stylesheet" href="carta.css">
+    <link rel="stylesheet" href="music-widget.css">
+</head>
+<body>
+    <div class="love-card">
+        <div class="love-header">
+            <h1>Mi Carta de Amor para Ti</h1>
+            <p class="love-date">28 de noviembre de 2025</p>
+        </div>
+        <div class="love-body">
+            <p class="love-message">
+                Querida preincesa, <br><br>
+                Hoy quiero recordarte lo especial que eres para mí. Cada momento a tu lado es un regalo y cada día contigo es una nueva aventura llena de amor y felicidad. <br><br>
+                Gracias por ser mi compañera, mi amiga y mi gran amor. <br><br>
+                Te amo más de lo que las palabras pueden expresar.
+            </p>
+        </div>
+        <div class="love-footer">
+            <p>Con todo mi amor,</p>
+            <p class="love-signature">Tu novio felix</p>
+        </div>
+        <div class="love-actions">
+            <button class="btn-back-games" onclick="window.location.href='fer.html'">← Regresar a Juegos</button>
+            
+            <div class="relationship-counter">
+                <h3>Llevamos juntos:</h3>
+                <div class="counter-display">
+                    <div class="counter-item">
+                        <span id="days-together" class="counter-value">0</span>
+                        <span class="counter-label">Días</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="hours-together" class="counter-value">0</span>
+                        <span class="counter-label">Horas</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="minutes-together" class="counter-value">0</span>
+                        <span class="counter-label">Minutos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="contador.js"></script>
+    <script>
+        // Mark that the user has read the carta at least once AFTER completing the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const quizCompleted = localStorage.getItem('quizCompleted') === '1';
+                const hasReadCarta = localStorage.getItem('hasReadCarta');
+                if (quizCompleted && hasReadCarta !== '1') {
+                    localStorage.setItem('hasReadCarta', '1');
+                }
+            } catch (e) { console.warn(e); }
+        });
+    </script>
+    <script src="music-widget.js"></script>
+    <!-- Music Widget -->
+    <div id="musicWidget" class="music-widget" data-playlist='["Data/flaco.mp3","Data/miloj-M.A.I.mp3","Data/quimica.mp3"]'>
+        <audio id="bgMusic" loop preload="auto" style="display:none;"></audio>
+        <div class="music-controls">
+            <button id="musicPrev" title="Anterior">⏮️</button>
+            <button id="musicToggle" title="Reproducir/Pausar">▶️</button>
+            <button id="musicNext" title="Siguiente">⏭️</button>
+            <span id="volumeLabel">Volumen</span>
+            <input type="range" id="musicVolume" min="0" max="100" value="30" title="Volumen">
+            <span id="volumeDisplay">30%</span>
+        </div>
+        <div class="music-track" style="font-size:12px;color:#999;margin-top:4px;"> <span id="trackLabel">-</span> </div>
+    </div>
+</body>
+</html>

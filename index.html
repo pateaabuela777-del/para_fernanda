@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="music-widget.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Portada - Carta Principal -->
+        <div id="portada" class="section active">
+            <div class="card">
+                <div class="heart-decoration">💕</div>
+                <h1>Nuestra Historia</h1>
+                <p class="subtitle">Juntos por siempre...</p>
+                <p class="message">
+                    Bienvenido a nuestro especial rincón de recuerdos y amor. 
+                    Haz clic en los botones para explorar nuestros momentos juntos.
+                </p>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-primary" onclick="showSection('fotos')">📸 Nuestras Fotos</button>
+                    <button class="btn btn-secondary" onclick="showSection('textos')">💌 Mensajes Especiales</button>
+                    <button class="btn btn-tertiary" onclick="showSection('fechas')">📅 Nuestras Fechas</button>
+                    <button class="btn btn-quaternary" onclick="showSection('preguntas')">❓ Preguntas</button>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-games" onclick="goToGames()">🎮 Quiz & Juegos 🎮</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Fotos -->
+        <div id="fotos" class="section">
+            <div class="card">
+                <button class="back-btn" onclick="showSection('portada')">← Atrás</button>
+                <h2>📸 Nuestras Fotos</h2>
+                
+                <div class="gallery">
+                    <div class="photo-item">
+                        <img src="midibujofavorito.jpg" alt="Foto 1">
+                        <p>Mi Dibujo Favorito</p>
+                    </div>
+                    <div class="photo-item">
+                        <img src="lol.jpg" alt="Foto 2">
+                        <p>Mi Hermosa Mujer</p>
+                    </div>
+                    <div class="photo-item">
+                        <img src="Screenshot_20251128_115533.jpg" alt="Foto 3">
+                        <p>Lo Que Quiero Ver Siempre En Mis Mañanas</p>
+                    </div>
+                </div>
+                    <!-- MODAL / PREVIEW DE FOTO -->
+                    <div id="photoModal" class="photo-modal" style="display:none;">
+                        <div class="photo-modal-backdrop" onclick="closePhoto()"></div>
+                        <div class="photo-modal-content">
+                            <button class="photo-modal-close" onclick="closePhoto()">✕</button>
+                            <img id="photoModalImg" src="" alt="Foto completa">
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+        <!-- Sección de Textos/Mensajes -->
+        <div id="textos" class="section">
+            <div class="card">
+                <button class="back-btn" onclick="showSection('portada')">← Atrás</button>
+                <h2>💌 Mensajes Especiales</h2>
+                
+                <div class="messages">
+                    <div class="message-box">
+                        <h3>Para ti...</h3>
+                        <p>
+                            Te amo por quien eres, por lo que haces, por cómo me haces sentir. 
+                            Cada día contigo es un regalo especial que atesoro en mi corazón. 
+                            Eres mi persona favorita, mi amor, mi todo.
+                        </p>
+                        <span class="heart">❤️</span>
+                    </div>
+                    
+                    <div class="message-box">
+                        <h3>Nuestra Vida...</h3>
+                        <p>
+                            Cada momento a tu lado es un recuerdo hermoso. 
+                            desde que te conoci llenaste mi vida de color y amor
+                            gracias a ti puedo lograr cualquier cosa.
+                        </p>
+                        <span class="heart">💕</span>
+                    </div>
+                    
+                    <div class="message-box">
+                        <h3>Mi promesa...</h3>
+                        <p>
+                            no te voy a prometer nada que no pueda cumplir
+                            por eso te prometo amor eternos,cariño y que seas la mujer mas feliz
+                            a mi lado, te amo. 
+                        </p>
+                        <span class="heart">💖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Fechas -->
+        <div id="fechas" class="section">
+            <div class="card">
+                <button class="back-btn" onclick="showSection('portada')">← Atrás</button>
+                <h2>📅 Nuestras Fechas Especiales</h2>
+                
+                <div class="dates-container">
+                    <div class="date-item">
+                        <div class="date-badge">
+                            <span class="date-number">28</span>
+                            <span class="date-text">Abril</span>
+                        </div>
+                        <div class="date-info">
+                            <h3>El día que nacio el amor de mi vida</h3>
+                            <p>el 28 de abril el dia que naciste mi hermosa bebé</p>
+                        </div>
+                    </div>
+                    
+                    <div class="date-item">
+                        <div class="date-badge">
+                            <span class="date-number">14</span>
+                            <span class="date-text">Febrero</span>
+                        </div>
+                        <div class="date-info">
+                            <h3>Día de Amor y Amistad</h3>
+                            <p>Celebramos nuestro amor cada año</p>
+                        </div>
+                    </div>
+                    
+                    <div class="date-item">
+                        <div class="date-badge">
+                            <span class="date-number">3</span>
+                            <span class="date-text">Junio</span>
+                        </div>
+                        <div class="date-info">
+                            <h3>Nuestro Aniversario</h3>
+                            <p>Celebramos un año más de amor y felicidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Preguntas -->
+        <div id="preguntas" class="section">
+            <div class="card">
+                <button class="back-btn" onclick="showSection('portada')">← Atrás</button>
+                <h2>❓ Preguntas sobre Nosotros</h2>
+                
+                <div class="questions">
+                    <div class="question-item">
+                        <button class="question-btn" onclick="toggleAnswer(this)">
+                            <span>¿Cuál es mi cosa favorita de ti?</span>
+                            <span class="arrow">▼</span>
+                        </button>
+                        <div class="answer">Tu sonrisa, tu corazón generoso y la forma en que me haces reír cada día.</div>
+                    </div>
+                    
+                    <div class="question-item">
+                        <button class="question-btn" onclick="toggleAnswer(this)">
+                            <span>¿Cuál es mi sueño contigo?</span>
+                            <span class="arrow">▼</span>
+                        </button>
+                        <div class="answer">Tener una vida plena a tu lado, llena de aventuras, risas y amor eterno.</div>
+                    </div>
+                    
+                    <div class="question-item">
+                        <button class="question-btn" onclick="toggleAnswer(this)">
+                            <span>¿Qué significa nuestro amor para mi?</span>
+                            <span class="arrow">▼</span>
+                        </button>
+                        <div class="answer">Es mi mayor tesoro, mi razón de sonreír cada mañana, mi paz y mi felicidad completa.</div>
+                    </div>
+                    
+                    <div class="question-item">
+                        <button class="question-btn" onclick="toggleAnswer(this)">
+                            <span>¿Cuál es mi momento favorito contigo?</span>
+                            <span class="arrow">▼</span>
+                        </button>
+                        <div class="answer">Cada momento contigo es especial, pero especialmente esos instantes simples donde solo nos miramos y sonreímos.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="music-widget.js"></script>
+    <!-- Music Widget -->
+    <div id="musicWidget" class="music-widget" data-playlist='["Data/flaco.mp3","Data/miloj-M.A.I.mp3","Data/quimica.mp3"]'>
+        <audio id="bgMusic" loop preload="auto" style="display:none;"></audio>
+        <div class="music-controls">
+            <button id="musicPrev" title="Anterior">⏮️</button>
+            <button id="musicToggle" title="Reproducir/Pausar">▶️</button>
+            <button id="musicNext" title="Siguiente">⏭️</button>
+            <span id="volumeLabel">Volumen</span>
+            <input type="range" id="musicVolume" min="0" max="100" value="30" title="Volumen">
+            <span id="volumeDisplay">30%</span>
+        </div>
+        <div class="music-track" style="font-size:12px;color:#999;margin-top:4px;"> <span id="trackLabel">-</span> </div>
+    </div>
+</body>
+</html>

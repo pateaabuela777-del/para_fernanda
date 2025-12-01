@@ -1,0 +1,170 @@
+body {
+    background: linear-gradient(135deg, #ffd6e0 0%, #f7b2b7 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+.love-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.18);
+    border: 2px solid #ff6b9d;
+    max-width: 480px;
+    width: 100%;
+    padding: 36px 32px;
+    text-align: center;
+    position: relative;
+}
+
+.love-header h1 {
+    color: #c44569;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    font-family: 'Dancing Script', cursive, serif;
+}
+
+.love-date {
+    color: #ff6b9d;
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+
+.love-body {
+    margin-bottom: 24px;
+}
+
+.love-message {
+    color: #2d1b2e;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    background: rgba(255, 107, 157, 0.07);
+    border-radius: 12px;
+    padding: 18px;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+.love-footer {
+    margin-top: 18px;
+}
+
+.love-signature {
+    color: #c44569;
+    font-size: 1.2rem;
+    font-family: 'Dancing Script', cursive, serif;
+    margin-top: 6px;
+}
+
+.love-actions {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 2px solid #ffb3d9;
+}
+
+.btn-back-games {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+}
+
+.btn-back-games:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 107, 157, 0.5);
+}
+
+.btn-back-games:active {
+    transform: translateY(0);
+}
+
+/* Relationship Counter */
+.relationship-counter {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 2px solid #ffb3d9;
+}
+
+.relationship-counter h3 {
+    color: #c44569;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    margin-top: 0;
+}
+
+.counter-display {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.counter-item {
+    background: linear-gradient(135deg, #fff5f7, #ffe4ec);
+    border: 2px solid #ffb3d9;
+    border-radius: 8px;
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.counter-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ff6b9d;
+}
+
+.counter-label {
+    font-size: 0.7rem;
+    color: #c44569;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    .love-card {
+        padding: 18px 8px;
+        font-size: 1rem;
+    }
+    .love-header h1 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Responsive counter: stack on small screens and slightly larger layout on tablets */
+@media (max-width: 480px) {
+    .counter-display {
+        grid-template-columns: 1fr;
+    }
+
+    .counter-item {
+        padding: 12px 8px;
+    }
+
+    .counter-value {
+        font-size: 1.25rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .love-card {
+        max-width: 720px;
+        padding: 42px 36px;
+    }
+
+    .love-header h1 {
+        font-size: 2.6rem;
+    }
+
+    .counter-value {
+        font-size: 2rem;
+    }
+}

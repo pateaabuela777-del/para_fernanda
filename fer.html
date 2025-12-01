@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz & Juegos de Parejas</title>
+    <link rel="stylesheet" href="fer.css">
+    <link rel="stylesheet" href="music-widget.css">
+</head>
+<body>
+    <div class="container">
+        <!-- MENÚ PRINCIPAL -->
+        <div id="menu" class="section active">
+            <div class="card menu-card">
+                <button class="back-to-home" onclick="goToHome()">← Volver a la Carta</button>
+                <div class="decoration">💕 🎮 💕</div>
+                <h1>Nuestro Quiz & Juegos</h1>
+                <p class="subtitle">¡Demuestra cuánto sabes de nuestra relación!</p>
+                
+                <div class="menu-buttons">
+                    <button class="btn btn-quiz" onclick="startQuiz()">
+                        <span class="emoji">📝</span>
+                        <span>Quiz 28 Preguntas</span>
+                    </button>
+                    <button class="btn btn-game btn-game1" onclick="startMemoryGame1()">
+                        <span class="emoji">🎮</span>
+                        <span>Memoria Parejas</span>
+                    </button>
+                    <button class="btn btn-game btn-game2" onclick="startMemoryGame2()">
+                        <span class="emoji">💑</span>
+                        <span>Memoria Amor</span>
+                    </button>
+                    <button class="btn btn-game btn-game3" onclick="startDrawing()">
+                        <span class="emoji">🎨</span>
+                        <span>Dibujar & Colorear</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ PRINCIPAL -->
+        <div id="quiz" class="section">
+            <div class="card quiz-card">
+                <div class="quiz-header">
+                    <button class="back-btn" onclick="goToMenu()">← Menú</button>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="questionCount" class="question-count">1/28</span>
+                </div>
+
+                <div class="quiz-content">
+                    <h2 id="questionTitle">Pregunta 1</h2>
+                    <p id="questionText">Pregunta de ejemplo</p>
+                    
+                    <div class="options-container">
+                        <button class="option-btn" onclick="selectOption(this, 0)">Opción A</button>
+                        <button class="option-btn" onclick="selectOption(this, 1)">Opción B</button>
+                        <button class="option-btn" onclick="selectOption(this, 2)">Opción C</button>
+                        <button class="option-btn" onclick="selectOption(this, 3)">Opción D</button>
+                    </div>
+                </div>
+
+                <div class="quiz-buttons">
+                    <button id="prevBtn" class="btn btn-nav" onclick="previousQuestion()" disabled>← Anterior</button>
+                    <button id="nextBtn" class="btn btn-nav" onclick="nextQuestion()">Siguiente →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTADOS QUIZ -->
+        <div id="quizResults" class="section">
+            <div class="card results-card">
+                <button class="back-btn" onclick="goToMenu()">← Menú</button>
+                <div class="results-content">
+                    <h1>¡Quiz Completado!</h1>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="finalScore">0</span>
+                            <span class="score-text">/ 28</span>
+                        </div>
+                    </div>
+                    <p id="resultMessage" class="result-message">Mensaje personalizado</p>
+                    
+                    <div id="resultsDetails" class="results-details"></div>
+                    
+                    <div class="results-buttons">
+                        <button class="btn btn-primary" onclick="startQuiz()">Repetir Quiz</button>
+                        <button class="btn btn-secondary" onclick="goToMenu()">Volver al Menú</button>
+                        <button class="btn btn-love" onclick="goToCarta()">Carta de Amor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JUEGO DE MEMORIA 1 - PAREJAS -->
+        <div id="memoryGame1" class="section">
+            <div class="card game-card">
+                <div class="game-header">
+                    <button class="back-btn" onclick="goToMenu()">← Menú</button>
+                    <div class="game-title">💑 Juego de Memoria - Parejas</div>
+                    <div class="game-score">Puntos: <span id="memoryScore1">0</span></div>
+                </div>
+                
+                <div class="memory-grid" id="memoryGrid1">
+                    <!-- Las cartas se generarán con JavaScript -->
+                </div>
+
+                <div class="game-info">
+                    <p id="memoryInfo1">Haz clic en las cartas para encontrar los pares románticos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- JUEGO DE MEMORIA 2 - AMOR -->
+        <div id="memoryGame2" class="section">
+            <div class="card game-card">
+                <div class="game-header">
+                    <button class="back-btn" onclick="goToMenu()">← Menú</button>
+                    <div class="game-title">❤️ Juego de Memoria - Amor</div>
+                    <div class="game-score">Puntos: <span id="memoryScore2">0</span></div>
+                </div>
+                
+                <div class="memory-grid" id="memoryGrid2">
+                    <!-- Las cartas se generarán con JavaScript -->
+                </div>
+
+                <div class="game-info">
+                    <p id="memoryInfo2">¡Encuentra todos los pares de amor!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÁREA DE DIBUJO -->
+        <div id="drawingArea" class="section">
+            <div class="card drawing-card">
+                <div class="drawing-header">
+                    <button class="back-btn" onclick="goToMenu()">← Menú</button>
+                    <div class="game-title">🎨 Dibujar & Colorear</div>
+                </div>
+
+                <div class="drawing-container">
+                    <div class="canvas-wrapper">
+                        <canvas id="drawingCanvas" width="800" height="600"></canvas>
+                    </div>
+
+                    <div class="drawing-tools">
+                        <div class="tool-group">
+                            <label for="colorPicker">Color:</label>
+                            <input type="color" id="colorPicker" value="#ff6b9d" onchange="changeColor(this.value)">
+                        </div>
+
+                        <div class="tool-group">
+                            <label for="brushSize">Grosor:</label>
+                            <input type="range" id="brushSize" min="1" max="50" value="3" onchange="changeBrushSize(this.value)">
+                            <span id="sizeDisplay">3px</span>
+                        </div>
+
+                        <div class="tool-group">
+                            <button class="btn btn-tool btn-mode-active" id="penBtn" onclick="setPenMode()" title="Modo Lápiz">
+                                ✏️ Lápiz
+                            </button>
+                            <button class="btn btn-tool" id="eraserBtn" onclick="setEraserMode()" title="Modo Goma">
+                                🧹 Goma
+                            </button>
+                        </div>
+
+                        <div class="tool-group">
+                            <button class="btn btn-tool" onclick="clearCanvas()" title="Limpiar lienzo">
+                                🗑️ Limpiar
+                            </button>
+                        </div>
+
+                        <div class="tool-group">
+                            <button class="btn btn-tool" onclick="downloadDrawing()" title="Descargar dibujo">
+                                ⬇️ Descargar
+                            </button>
+                        </div>
+
+                        <div class="tool-group">
+                            <button class="btn btn-tool" onclick="saveDrawing()" title="Guardar dibujo">
+                                💾 Guardar
+                            </button>
+                        </div>
+
+                        <div class="tool-group">
+                            <button class="btn btn-tool" onclick="showDrawings()" title="Ver dibujos guardados">
+                                🖼️ Mis Dibujos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="drawingsGallery" class="drawings-gallery" style="display:none;">
+                    <h3>Tus Dibujos Guardados</h3>
+                    <div id="drawingsList" class="drawings-list">
+                        <!-- Los dibujos guardados aparecerán aquí -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="backToDrawing()">← Volver a Dibujar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="fer-quiz.js"></script>
+    <script src="music-widget.js"></script>
+    <!-- Volumen: widget en esquina inferior derecha (solo control de volumen) -->
+    <div id="musicWidget" class="music-widget" data-playlist='["Data/flaco.mp3","Data/miloj-M.A.I.mp3","Data/quimica.mp3"]'>
+        <audio id="bgMusic" loop preload="auto" src="Data/flaco.mp3" style="display:none;"></audio>
+        <div class="music-controls">
+            <button id="musicPrev" title="Anterior">⏮️</button>
+            <button id="musicToggle" title="Reproducir/Pausar">▶️</button>
+            <button id="musicNext" title="Siguiente">⏭️</button>
+            <span id="volumeLabel">Volumen</span>
+            <input type="range" id="musicVolume" min="0" max="100" value="30" title="Volumen">
+            <span id="volumeDisplay">30%</span>
+        </div>
+        <div class="music-track" style="font-size:12px;color:#999;margin-top:4px;"> <span id="trackLabel">-</span> </div>
+    </div>
+</body>
+</html>
